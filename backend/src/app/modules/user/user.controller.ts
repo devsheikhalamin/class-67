@@ -1,0 +1,41 @@
+import { userServices } from './user.services';
+import { NextFunction, Request, Response } from "express";
+import httpStatus from "http-status-codes";
+import { User, } from "./user.model";
+
+
+const getUsers = (async (req: Request, res: Response, next: NextFunction) => {
+
+    const users = await User.find({});
+
+    res.status(httpStatus.OK).json({
+        status: "Sacssfully",
+        message: "all user Sacssfully",
+        data: users
+    });
+})
+
+
+
+
+const createUser = (async (req: Request, res: Response, next: NextFunction) => {
+
+
+    const user = await userServices.createUser(req, res)
+
+    res.status(httpStatus.CREATED).json({
+        status: "Sacssfully",
+        message: "user created Sacssfully",
+        // user: createdUser,
+        user: user
+
+    });
+})
+
+
+
+
+export const userController = {
+    getUsers,
+    createUser
+}
